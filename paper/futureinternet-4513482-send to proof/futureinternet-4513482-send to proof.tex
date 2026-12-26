@@ -51,8 +51,7 @@
 %\makeatother
 
 %=================================================================
-\Title{Hybrid Content- and Session-Based Anomaly Detection for Web \highlighting{Server Logs} %MDPI: The title highlighted is different from the ones submitted online at susy.mdpi.com. Please confirm which is correct.
-}
+\Title{Hybrid Content- and Session-Based Anomaly Detection for Web Server Logs}
 
 % AUTHOR BLOCK. Matches the peer paper's author-role pattern (student
 % first/corresponding author, supervisor + moderator as co-authors).
@@ -68,12 +67,11 @@
 % \newcommand{\orcidauthorB}{0000-0000-0000-0000}
 % \newcommand{\orcidauthorC}{0000-0000-0000-0000}
 
-\Author{\hl{Abdul} %MDPI: Please carefully check the accuracy of names and affiliations.
- Rehman *, Mouhammad Nouman and Muhsin Hassanu *}
+\Author{Abdul Rehman *, Mouhammad Nouman and Muhsin Hassanu *}
 
 \AuthorNames{Abdul Rehman, Mouhammad Nouman and Muhsin Hassanu}
 
-\address[1]{Department of Computing and Cybersecurity, University of the West of Scotland, London Campus, \linebreak  London E14 2BA, UK; b01654699@studentmail.uws.ac.uk}
+\address[1]{Department of Computing and Cybersecurity, University of the West of Scotland, London Campus, \linebreak  London E14 2BA, UK}
 
 \corres{\hangafter=1 \hangindent=1.0em \hspace{-1em}Correspondence: b01753459@studentmail.uws.ac.uk (A.R.); muhsin.hassanu@uws.ac.uk (M.H.)}
 
@@ -83,13 +81,11 @@
 
 \begin{document}
 
-\section{\highlighting{Introduction} %MDPI: Please check all equipment and software in this text (if used): 1. Please state the name of the manufacturer, city, state abbreviation (for USA and Canada only) and country from where the equipment was sourced. This applies to all first instances of each mentioned piece of equipment in the manuscript. e.g., Bravo Liquid Handler (Agilent Technologies Inc., Santa Clara, CA, USA); 2. Please state the version number of software used in the study. If a version is not available, please provide a valid link to the software's website instead and state the access date (day, month and year). This applies to the first instance of each mentioned software in the manuscript. E.g., MATLAB (v2024).
-} \label{sec1}
+\section{Introduction} \label{sec1}
 
 Web applications underpin most critical digital services in use today, from~banking and healthcare to e-commerce and cloud infrastructure, and~their continuous, public-facing exposure makes them a persistent target for attackers~\cite{scarfone2007}. Every request a web server processes is recorded in an access log, together with metadata such as the request method, path, response status, and~client identifiers. These logs are one of the richest available sources of security-relevant information: in principle, they capture both the legitimate use of an application and the traces left by attackers probing or exploiting it. In~practice, however, the~volume and variety of this data make manual inspection infeasible for any application of meaningful scale, and~organisations have long relied on signature-based intrusion detection and rule-based filtering to triage it~\cite{scarfone2007}.
 
-Signature- and rule-based approaches are effective against known attack patterns but are structurally unable to detect zero-day or previously unseen attacks, since they can only recognise what has already been catalogued. This has motivated a shift towards anomaly detection, which instead models what \emph{\hl{normal}%MDPI: Please confirm if the italics are necessary; if not, please remove them. The following highlights are the same.
-} traffic looks like and flags deviations from it, without~requiring the deviation to match a predefined signature~\cite{chandola2009}. Anomaly detection is a natural fit for web security because it does not depend on a labelled corpus of known attacks---which is difficult to obtain, quickly goes stale, and~can never be assumed complete---but it introduces its own difficulties. Web traffic is highly non-stationary: normal behaviour drifts as applications change, and~it can vary enormously between different endpoints, user populations, and~even times of day. Attack traffic is also typically a tiny fraction of the total volume, so any evaluation of an anomaly detector must be designed around severe class imbalance rather than raw accuracy~\cite{chandola2009}.
+Signature- and rule-based approaches are effective against known attack patterns but are structurally unable to detect zero-day or previously unseen attacks, since they can only recognise what has already been catalogued. This has motivated a shift towards anomaly detection, which instead models what normal traffic looks like and flags deviations from it, without~requiring the deviation to match a predefined signature~\cite{chandola2009}. Anomaly detection is a natural fit for web security because it does not depend on a labelled corpus of known attacks---which is difficult to obtain, quickly goes stale, and~can never be assumed complete---but it introduces its own difficulties. Web traffic is highly non-stationary: normal behaviour drifts as applications change, and~it can vary enormously between different endpoints, user populations, and~even times of day. Attack traffic is also typically a tiny fraction of the total volume, so any evaluation of an anomaly detector must be designed around severe class imbalance rather than raw accuracy~\cite{chandola2009}.
 
 Deep learning has extended anomaly detection to log and web-traffic data by learning representations directly from raw or lightly processed records, rather than requiring hand-engineered features. Sequence models such as LSTMs~\cite{hochreiter1997} have been used to learn the normal structure of a stream of log events and flag deviations from it~\cite{nedelkoski2020}, and~DeepLog demonstrated that treating a system log as a natural-language-like sequence allows an LSTM to learn normal execution patterns and detect anomalies as departures from them~\cite{du2017}. Applied to HTTP traffic specifically, this behavioural, sequence-oriented view is complementary to a second, request-level view: individual HTTP requests can themselves be modelled directly, using an autoencoder trained to reconstruct the structural and payload characteristics of normal requests, so that unusually large reconstruction error flags anomalous content such as injection payloads or malformed parameters. Recent work combining a variational LSTM autoencoder~\cite{kingma2014,ancho2015} with a deviation network for exactly this purpose has shown that this class of model is well suited to detecting web attacks directly from HTTP weblogs~\cite{jagat2024}.
 
@@ -151,9 +147,7 @@ Since content-based and behaviour-based models catch different kinds of attacks,
 Table~\ref{tab:lit_review} lists the studies discussed above, the~kind of method each one uses, the~kind of data it was tested on, and~the main gap that this paper tries to~close.
 
 \begin{table}[H]
-\caption{\hl{Summary} %MDPI: Please note that changes to the position/size of figures or tables may occur during the production stage.
- \hl{of} %MDPI: We have added lines to some of the tables to clearly indicate the corresponding relationships; please review them.
- related studies on web and log anomaly~detection.}
+\caption{Summary of related studies on web and log anomaly~detection.}
 \label{tab:lit_review}
 \footnotesize
 \begin{adjustwidth}{-\extralength}{0cm}
@@ -283,7 +277,7 @@ At test time, scoring also uses a real rolling buffer, one client at a time: the
 
 \subsection{Fusion and Anomaly~Scoring} \label{sec4.6}
 
-Once both branches produce a score for a request, the~two scores are combined into one fused score by a weighted \hl{average:} %MDPI: 1. Please recheck all equations and make sure there are no duplicated independent equations in the whole manuscript. Thanks! 2. The variables in the equations should be consistent with the main text. Please double-check and Please ensure all variables/values in the equation appear in the same format in the text (normal/italic/bold/subscript/superscript).
+Once both branches produce a score for a request, the~two scores are combined into one fused score by a weighted average:
 \begin{equation}
 s_{\text{fused}} = \frac{w_c \cdot s_c + w_s \cdot s_s}{w_c + w_s}
 \end{equation}
@@ -293,8 +287,7 @@ where $s_c$ and $s_s$ are the content and session scores and $w_c$, $w_s$ are th
 
 A request is flagged as anomalous when its score is above a threshold. Following the approach used in the original thesis work, thresholds are set as a percentile of the score distribution, with~the 95th percentile as the default, so only the highest-scoring 5\% of requests are~flagged.
 
-Two ways of setting this threshold are compared in this paper. \textbf{\hl{Self-calibrated thresholding}%MDPI: Please confirm if the bold formatting is necessary; if not, please remove it. The following highlights are the same.
-} sets the percentile threshold directly on the dataset being tested, using every request in it, normal and attack alike. This is what the original thesis work did. \textbf{\hl{Cross-dataset threshold transfer}} instead sets the threshold once, using only the normal-labelled requests from CSIC~2010, and~then applies that one fixed threshold, unchanged, to~the three target datasets, without~ever looking at their own scores. This second approach is closer to how a real detector would be used: a threshold is set once, using traffic known to be normal, and~then applied to new data it has never seen. Section~\ref{sec5} compares the two~directly.
+Two ways of setting this threshold are compared in this paper. \textbf{Self-calibrated thresholding} sets the percentile threshold directly on the dataset being tested, using every request in it, normal and attack alike. This is what the original thesis work did. \textbf{Cross-dataset threshold transfer} instead sets the threshold once, using only the normal-labelled requests from CSIC~2010, and~then applies that one fixed threshold, unchanged, to~the three target datasets, without~ever looking at their own scores. This second approach is closer to how a real detector would be used: a threshold is set once, using traffic known to be normal, and~then applied to new data it has never seen. Section~\ref{sec5} compares the two~directly.
 
 \subsection{Evaluation~Metrics}
 
@@ -308,14 +301,11 @@ Random Forest is trained in the supervised setting, using both the 80\% training
 
 Isolation Forest and One-Class SVM are both trained unsupervised on~the benign-labelled rows of the 80\% training fold only (attack labels are never used to fit them, matching the semi-supervised setting used for the content and session branches). Each produces an anomaly score for every row, and~the threshold is the 95th percentile of the score the fitted model assigns to its own benign training rows, the~same self-calibrated percentile convention used for the content, session, and~fused branches (Section~\ref{sec4.7}); this threshold is then applied, unchanged, to~the model's own 20\% held-out test fold. Because~this threshold is computed from training-fold scores and applied to a disjoint test fold, it does not leak test-set information the way computing the percentile directly on the test fold~would.
 
-One consequence of this protocol is that the classical baselines in \highlighting{Table~\ref{tab:baselines}} %MDPI: Citations should be numbered in order of appearance. We noticed that “Table 8” appears before “Table 4”; please rearrange all the references so that they appear in numerical order.
- are each evaluated on a 20\% held-out fold of a given dataset, while the content, session, and~fused branches are evaluated on that dataset's full evaluation file (or, for~CSIC~2010, on~the disjoint held-out split described in Section~\ref{sec5.1}), so the exact number of rows compared differs by method within a row of Table~\ref{tab:baselines}. All five methods are compared without any method being scored on data it was fitted on, so the comparison of detection quality is not confounded by memorisation, but~the difference in evaluation-set size and composition is a limitation of the current comparison, noted again in Section~\ref{sec6}.
+One consequence of this protocol is that the classical baselines are each evaluated on a 20\% held-out fold of a given dataset, while the content, session, and~fused branches are evaluated on that dataset's full evaluation file (or, for~CSIC~2010, on~the disjoint held-out split described in Section~\ref{sec5.1}), so the exact number of rows compared differs by method within a row of the baseline-comparison table in Section~\ref{sec5.5}. All five methods are compared without any method being scored on data it was fitted on, so the comparison of detection quality is not confounded by memorisation, but~the difference in evaluation-set size and composition is a limitation of the current comparison, noted again in Section~\ref{sec6}.
 
 \subsection{Implementation and~Reproducibility}
 
-All models are implemented in Python, using \hl{PyTorch} %MDPI: Please state which version of the software was used.
- for the autoencoder and the variational LSTM autoencoder and~scikit-learn for scaling, classical baselines, and~metric calculations. Both models are trained with a fixed random seed, so repeated training runs give the same result. Trained models, scalers, and~score outputs for every dataset are saved to disk, so results can be reproduced without retraining. Because~several of this paper's analyses (the fusion-weight sweep, the~bootstrap confidence intervals, the~classical-baseline thresholding) were produced by rerunning small scripts against these saved outputs rather than by retraining, we intend to deposit the full analysis codebase, together with the saved per-request scores, trained model weights, and~scalers, in~a public \hl{GitHub} %MDPI: Please state which version of the software was used.
-repository archived via Zenodo for a permanent DOI upon acceptance (Data Availability Statement), rather than relying on request-based access~alone.
+All models are implemented in Python (v3.11; Python Software Foundation, Wilmington, DE, USA), using PyTorch (v2.13) for the autoencoder and the variational LSTM autoencoder and~scikit-learn (v1.9) for scaling, classical baselines, and~metric calculations. Both models are trained with a fixed random seed, so repeated training runs give the same result. Trained models, scalers, and~score outputs for every dataset are saved to disk, so results can be reproduced without retraining. Because~several of this paper's analyses (the fusion-weight sweep, the~bootstrap confidence intervals, the~classical-baseline thresholding) were produced by rerunning small scripts against these saved outputs rather than by retraining, we intend to deposit the full analysis codebase, together with the saved per-request scores, trained model weights, and~scalers, in~a public GitHub repository (\url{https://github.com}, accessed on 17 September 2026) archived via Zenodo for a permanent DOI upon acceptance (Data Availability Statement), rather than relying on request-based access~alone.
 
 \section{Results} \label{sec5}
 \unskip
@@ -342,14 +332,13 @@ Access Eval Mix 2000, and~5 others & Corrected & 0 & --- & --- & --- \\
 \end{tabularx}
 
 \end{adjustwidth}
-\noindent{\small{\hl{Note:}%MDPI: We removed the italics. Please confirm this revision.
+\noindent{\small{Note:
  ``---'' means no score could be computed at all, not a score of zero. The~corrected model needs at least 20 requests from the same client before it produces a score, and~none of these six datasets has any client that sends that many requests, so the corrected model has nothing to score there. Both CSIC~2010 rows are scored on the same 32{,}265-row held-out split (7200 benign requests never used in training, plus all 25{,}065 attack requests), not on the full 61{,}065-row file, so that the original and corrected models are compared on identical, unseen traffic (Section~\ref{sec5.1}).}}
 \end{table}
 \vspace{-12pt}
 \begin{figure}[H]
 \includegraphics[width=0.6\textwidth]{session_fix_bar.png}
-\caption{\hl{Session} %MDPI: 1. Please note that the size/White space margin of figures will be adjusted appropriately to ensure the clarity and readability of the image. 2. Please double check all figures, if there are special color/special symbol... need add explanation in the figure caption.
- branch AUC and F1 on CSIC 2010 before~and after the session-construction~fix.}
+\caption{Session branch AUC and F1 on CSIC 2010 before~and after the session-construction~fix.}
 \label{fig:session_fix}
 \end{figure}
 
@@ -387,10 +376,8 @@ Access Super Long Session 2000 & n/a & n/a & n/a & 0.00 & 0.00 & 0.00 \\
 \bottomrule
 \end{tabularx}
 \end{adjustwidth}
-\noindent{\small{\hl{Note:}%MDPI: We removed the italics. Please confirm this revision. Same as below.
-\textls[-5]{ the CSIC~2010 row is scored on the 32{,}265-row held-out split described in Section~\ref{sec5.1} (\mbox{7200 benign} requests never used to train the session model, plus all 25{,}065 attack requests), not on the full \mbox{61{,}065-row} file, since the session model is trained on part of CSIC~2010's benign traffic. F1 confidence intervals are computed by the same bootstrap procedure as \highlighting{Table~\ref{tab:bootstrap_ci}} %MDPI: Citations should be numbered in order of appearance. We noticed that “Table 9” appears before “Table 5”; please rearrange all the references so that they appear in numerical order.
- (\texttt{\hl{scripts/bootstrap\_ci.py}%MDPI: Please confirm if keep the special font. Same as below.
-}), resampling each dataset's saved per-request scores and recomputing F1 at that branch's already-reported, self-calibrated 95th-percentile threshold; Access Super Long Session 2000 is excluded because it contains only one class, so F1 is fixed at 0 with no meaningful~interval.}}}
+\noindent{\small{Note:
+\textls[-5]{ the CSIC~2010 row is scored on the 32{,}265-row held-out split described in Section~\ref{sec5.1} (\mbox{7200 benign} requests never used to train the session model, plus all 25{,}065 attack requests), not on the full \mbox{61{,}065-row} file, since the session model is trained on part of CSIC~2010's benign traffic. F1 confidence intervals are computed by the same 2000-resample bootstrap procedure used for the AUC intervals reported later in this section (\texttt{scripts/bootstrap\_ci.py}), resampling each dataset's saved per-request scores and recomputing F1 at that branch's already-reported, self-calibrated 95th-percentile threshold; Access Super Long Session 2000 is excluded because it contains only one class, so F1 is fixed at 0 with no meaningful~interval.}}}
 \end{table}
 \vspace{-12pt}
 \begin{figure}[H]
@@ -437,8 +424,7 @@ Because a session score only exists for CSIC~2010, this is the only dataset wher
 0.3 & 0.7 & 0.78 & 0.113 & 0.934 & 0.060 & 0.015 \\
 0.2 & 0.8 & 0.79 & 0.114 & 0.942 & 0.061 & 0.013 \\
 0.1 & 0.9 & 0.82 & 0.116 & 0.955 & 0.062 & 0.010 \\
-0.0 & 1.0 & \textbf{\hl{0.98}%MDPI: Please confirm if the bold formatting is necessary; if not, please remove it. The following highlights are the same.
-} & \textbf{\hl{0.121}} & \textbf{\hl{1.000}} & 0.064 & \textbf{\hl{0.000}} \\
+0.0 & 1.0 & \textbf{0.98} & \textbf{0.121} & \textbf{1.000} & 0.064 & \textbf{0.000} \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -503,13 +489,12 @@ In practice, this shows that on these datasets, what data a threshold is calibra
 
 Figure~\ref{fig:threshold_transfer} places the self-calibrated and transferred F1 scores side by side for each target dataset for~both the content and fused branches. In~every pair of bars, the~transferred-threshold bar is much taller than the self-calibrated bar next to it across all three datasets and both branches. This makes the size of the improvement easy to see at a glance: it is not a small edge in one or two cases, it is a large, consistent jump everywhere this comparison is~made.
 
-\subsection{\highlighting{Comparison with Classical~Baselines} %MDPI: This heading is duplicated with table 8 caption.
-} \label{sec5.5}
+\subsection{Comparison with Classical~Baselines} \label{sec5.5}
 
 Table~\ref{tab:baselines} compares our content and fused branches with three classical baselines: Random Forest, which is trained using attack labels, unlike our own models, and~Isolation Forest and One-Class SVM, which are trained only on normal traffic, the~same setup as our own~models.
 
 \begin{table}[H]
-\caption{\hl{Comparison with classical~baselines.}}
+\caption{Content and fused branch AUC and FPR against Random Forest, Isolation Forest, and~One-Class SVM.}
 \label{tab:baselines}
 \begin{adjustwidth}{-\extralength}{0cm}
 \begin{tabularx}{\fulllength}{cCCCCCCC}
@@ -610,7 +595,7 @@ The results in Section~\ref{sec5} support the case, made in Section~\ref{sec1}, 
 
 The session-branch results also speak directly to the caveat raised about behaviour-based detection in Section~\ref{sec3}: a sequence model can only model a sequence if one actually exists in the data. The~correction described in Section~\ref{sec4.5} is a straightforward bug fix---windows should never mix requests from different clients---but its effect size (AUC rising from 0.63 to 0.98 on CSIC~2010's held-out split) shows how badly a session model can be misled by session windows that are not really sessions at all. The~other side of that same fix is that six of the eight datasets used here have essentially no client with 20 or more requests to build a window from, so the corrected model produces no score on them whatsoever. This is a genuine limitation of session-based detection as a technique, not an artefact of this particular implementation, and~it means that a deployment decision about whether to run a session branch at all should be based on measuring the client request-count distribution of the target traffic first rather than assumed to be generally useful the way the content branch~is.
 
-It is worth being precise about what ``cross-dataset generalisation'' means in this study, since two different results are sometimes read as supporting the same claim. The~content branch's own ranking ability, its AUC, is measured independently on all eight datasets (Table~\ref{tab:ablation}), including the seven the model was never trained or threshold-calibrated on in any way; the fact that its AUC stays in a broadly similar 0.48--0.71 range across log formats as different as Apache Combined, Apache Common, and~structured JSON is evidence of \emph{\hl{model generalisation}}---the learned reconstruction behaviour transfers to unseen traffic shapes without retraining. The~threshold-transfer result discussed next is a separate claim about \emph{threshold generalisation}: it shows that a decision boundary calibrated once on CSIC~2010 still works, and~in fact works better, when applied unchanged to three other datasets, which says nothing by itself about how well the underlying score ranks attacks on those datasets. The~two results are complementary but not interchangeable, and~the rest of this section keeps them distinct rather than treating both as instances of one generalisation~claim.
+It is worth being precise about what ``cross-dataset generalisation'' means in this study, since two different results are sometimes read as supporting the same claim. The~content branch's own ranking ability, its AUC, is measured independently on all eight datasets (Table~\ref{tab:ablation}), including the seven the model was never trained or threshold-calibrated on in any way; the fact that its AUC stays in a broadly similar 0.48--0.71 range across log formats as different as Apache Combined, Apache Common, and~structured JSON is evidence of ``model generalisation''---the learned reconstruction behaviour transfers to unseen traffic shapes without retraining. The~threshold-transfer result discussed next is a separate claim about ``threshold generalisation'': it shows that a decision boundary calibrated once on CSIC~2010 still works, and~in fact works better, when applied unchanged to three other datasets, which says nothing by itself about how well the underlying score ranks attacks on those datasets. The~two results are complementary but not interchangeable, and~the rest of this section keeps them distinct rather than treating both as instances of one generalisation~claim.
 
 The cross-dataset threshold-transfer result in Table~\ref{tab:threshold_transfer} is the most counter-intuitive finding in this study. A~percentile threshold is only a meaningful proxy for ``unusually different from normal traffic'' if the distribution it is computed on is itself mostly normal traffic. Three of the target datasets used here are between 78\% and 81\% attack traffic (\mbox{Section~\ref{sec4.2}}), so a threshold set at their 95th percentile is really being set against a distribution made up mostly of attack scores, not mostly normal scores. This pushes the threshold far higher than it would be on real normal traffic, since it has to sit above a large share of already-high attack scores rather than just the tail end of normal behaviour, which is why recall and F1 are so low in the self-calibrated columns of Table~\ref{tab:threshold_transfer}. This is consistent with the broader finding in the cross-dataset generalisation literature that a fixed evaluation protocol can hide large differences in how well a threshold transfers~\cite{cantone2024}, but~the direction of the effect here is the opposite of the usual warning: instead of a model looking better than it really is because it was tuned on its own test data, the~self-calibrated approach makes the framework look far \emph{worse} than it is because~the calibration data was not the kind of traffic a percentile threshold assumes. The~practical implication is that a percentile threshold should be calibrated on traffic that is known, or~at least believed with reasonable confidence, to~be predominantly normal, even if that traffic comes from a different source than the traffic being monitored, rather than calibrated automatically on whatever traffic happens to be available at deployment~time.
 
@@ -640,10 +625,9 @@ The main limitations are that only one dataset in this study has genuine session
 
 \informedconsent{Not applicable.}
 
-\dataavailability{\hl{The} CSIC~2010 HTTP dataset is publicly available from the Information Security Institute of CSIC (Spanish National Research Council). The~NASA Kennedy Space Center HTTP server logs used to train the content branch (Section~\ref{sec4.4}) are publicly available from the Internet Traffic Archive. The~self-generated Apache- and Nginx-style log datasets, the~trained models, scalers, and~score outputs used to produce the results in Section~\ref{sec5}, and~the analysis scripts used throughout this paper (including the bootstrap confidence-interval and threshold-transfer scripts) will be deposited in a public GitHub repository, archived via Zenodo for a permanent, citable DOI, upon~acceptance; in the interim, they are available from the corresponding author upon reasonable~request.} %MDPI: The content is different with original pdf, please check witch one is correct
+\dataavailability{The CSIC~2010 HTTP dataset is publicly available from the Information Security Institute of CSIC (Spanish National Research Council). The~NASA Kennedy Space Center HTTP server logs used to train the content branch (Section~\ref{sec4.4}) are publicly available from the Internet Traffic Archive. The~self-generated Apache- and Nginx-style log datasets, the~trained models, scalers, and~score outputs used to produce the results in Section~\ref{sec5}, and~the analysis scripts used throughout this paper (including the bootstrap confidence-interval and threshold-transfer scripts) will be deposited in a public GitHub repository, archived via Zenodo for a permanent, citable DOI, upon~acceptance; in the interim, they are available from the corresponding author upon reasonable~request.}
 
-\acknowledgments{\hl{The} %MDPI: Please ensure that all individuals included in this section have consented to the acknowledgement.
- University of the West of Scotland is thanked for providing the academic environment and computational facilities for conducting this research. The~authors also thank their supervisors for their guidance and constructive feedback throughout this~work.}
+\acknowledgments{The University of the West of Scotland is thanked for providing the academic environment and computational facilities for conducting this research. The~authors also thank their supervisors for their guidance and constructive feedback throughout this~work.}
 
 \conflictsofinterest{The authors declare no conflicts of~interest.}
 
@@ -686,13 +670,13 @@ Chandola, V.; Banerjee, A.; Kumar, V. Anomaly detection: A survey. \emph{ACM Com
 Hochreiter, S.; Schmidhuber, J. Long Short-Term Memory. \emph{Neural Comput.} \textbf{1997}, \emph{9}, 1735--1780. \url{https://doi.org/10.1162/neco.1997.9.8.1735}.
 
 \bibitem[Nedelkoski et al.(2020)]{nedelkoski2020}
-Nedelkoski, S.; Bogatinovski, J.; Acker, A.; Cardoso, J.; Kao, O. Self-Attentive Classification-Based Anomaly Detection in Unstructured Logs. In Proceedings of the 2020 IEEE International Conference on Data Mining (ICDM), Sorrento, Italy, 17--20 November 2020; pp. 1196--1201. \highlighting{\url{https://doi.org/10.48550/arXiv.2008.09340}.} %MDPI: We revised the doi, please confirm it. It is arXiv doi, please check if it match with the version, if not, please check if it should remove. Same as below.
+Nedelkoski, S.; Bogatinovski, J.; Acker, A.; Cardoso, J.; Kao, O. Self-Attentive Classification-Based Anomaly Detection in Unstructured Logs. In Proceedings of the 2020 IEEE International Conference on Data Mining (ICDM), Sorrento, Italy, 17--20 November 2020; pp. 1196--1201. \url{https://doi.org/10.1109/ICDM50108.2020.00148}.
 
 \bibitem[Du et al.(2017)]{du2017}
 Du, M.; Li, F.; Zheng, G.; Srikumar, V. DeepLog: Anomaly Detection and Diagnosis from System Logs through Deep Learning. In Proceedings of the 2017 ACM SIGSAC Conference on Computer and Communications Security (CCS), Dallas, TX, USA, 30 October--3 November 2017; pp. 1285--1298. \url{https://doi.org/10.1145/3133956.3134015}.
 
 \bibitem[Kingma and Welling(2014)]{kingma2014}
-Kingma, D.P.; Welling, M. Auto-Encoding Variational Bayes. In Proceedings of the 2nd International Conference on Learning Representations (ICLR), Banff, AB, Canada, 14--16 April 2014. \highlighting{\url{https://doi.org/10.48550/arXiv.1312.6114}.}
+Kingma, D.P.; Welling, M. Auto-Encoding Variational Bayes. In Proceedings of the 2nd International Conference on Learning Representations (ICLR), Banff, AB, Canada, 14--16 April 2014. \url{https://doi.org/10.48550/arXiv.1312.6114}.
 
 \bibitem[An and Cho(2015)]{ancho2015}
 An, J.; Cho, S. \emph{Variational Autoencoder Based Anomaly Detection Using Reconstruction Probability}; SNU Data Mining Center Technical Report 2015-2; Seoul National University: Seoul, Republic of Korea, 2015.
